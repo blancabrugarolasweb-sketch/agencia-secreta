@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>AGENCIA SECRETA</title>
+
+<style>
+body {
+    margin:0;
+    background: radial-gradient(circle at center, #0f1a2e 0%, #000814 100%);
+    font-family: 'Courier New', monospace;
+    color:#00ffcc;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#app {
+    width:90%;
+    max-width:600px;
+    text-align:center;
+}
+
+h1 {
+    letter-spacing:3px;
+    margin-bottom:30px;
+}
+
+input {
+    padding:15px;
+    font-size:22px;
+    text-align:center;
+    width:80%;
+    background:black;
+    border:2px solid #00ffcc;
+    color:#00ffcc;
+}
+
+button {
+    margin-top:20px;
+    padding:12px 30px;
+    font-size:18px;
+    background:#00ffcc;
+    border:none;
+    cursor:pointer;
+}
+
+#mediaContainer {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+iframe {
+    width:90%;
+    height:70%;
+}
+
+#closeBtn {
+    margin-top:20px;
+    background:#ff0040;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+    <h1>🔒 AGENCIA SECRETA 🔒</h1>
+    <p>Introduce tu código de agente</p>
+    <input id="codeInput" placeholder="Código...">
+    <br>
+    <button onclick="checkCode()">ACCEDER</button>
+</div>
+
+<div id="mediaContainer">
+    <iframe id="mediaFrame" allow="autoplay"></iframe>
+    <button id="closeBtn" onclick="closeMedia()">SIGUIENTE MISIÓN</button>
+</div>
+
+<script>
+
+const codes = {
+
+    "MARTINA V": "https://drive.google.com/file/d/1ohtufGa_OwuvMvg8ZXBVgYBIBiXIW0b_/preview",
+
+    "417": "https://drive.google.com/file/d/113-MCUplq741pHvEvwYqbQ7FEdJn7VHA/preview",
+    "839": "https://drive.google.com/file/d/11jnwYV2BkEurVX7tEcTKNQRhkoEeFaU2/preview",
+    "205": "https://drive.google.com/file/d/16tzev57AsIoJgfd3QtrzcsPIwGvzjhaq/preview",
+    "622": "https://drive.google.com/file/d/1v7sq4DZqgBDP6ZcIYSAduuCGpXbkol_1/preview",
+    "904": "https://drive.google.com/file/d/1LTANwfRluzu-iCE8pFz1zacYCRTAoCrw/preview",
+    "358": "https://drive.google.com/file/d/18DMpeKTgf727HE4exn8Kf9wYUi51AttA/preview",
+    "771": "https://drive.google.com/file/d/1PO-FcC5GNT4LvqF_IbuTEh_qi01J9MRH/preview",
+    "590": "https://drive.google.com/file/d/1kMUwqjFXILv0UNv7mSuQZO0Wq7NlRvMH/preview",
+    "246": "https://drive.google.com/file/d/11qF_nh9mg8vPEWPEY9WOBGJf3VlDgVz9/preview",
+    "888": "https://drive.google.com/file/d/1DJF9sYz5fp048CgBTNgpP5-4SLHnMtCa/preview",
+    "999": "https://drive.google.com/file/d/1t1R-katfrIusudyw4BBenzxyTJmpz3xN/preview",
+    "1212": "https://drive.google.com/file/d/10WzfgQU52Dfz7ghOepUuJP1RgEdMvtrK/preview",
+
+    "SUPER ESPIA": "https://drive.google.com/file/d/1ohtufGa_OwuvMvg8ZXBVgYBIBiXIW0b_/preview"
+
+};
+
+function checkCode() {
+
+    let input = document.getElementById("codeInput").value.trim().toUpperCase();
+
+    if (codes[input]) {
+        document.getElementById("mediaFrame").src = codes[input];
+        document.getElementById("mediaContainer").style.display = "flex";
+    } else {
+        alert("❌ CÓDIGO INCORRECTO, AGENTE.");
+    }
+
+    document.getElementById("codeInput").value = "";
+}
+
+function closeMedia() {
+    document.getElementById("mediaContainer").style.display = "none";
+    document.getElementById("mediaFrame").src = "";
+}
+
+</script>
+
+</body>
+</html>
